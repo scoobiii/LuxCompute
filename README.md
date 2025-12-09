@@ -20,3 +20,7 @@ This patch: adds lexer & parser for pipeline DSL, updates translator and engine 
 ## Sprint 2.2 (v0.4) — Split/Merge support
 
 This patch updates parser and translator to handle split/merge statements, updates engine to support amplitude splitting and merging, and bumps LuxIL version to 0.4.
+
+## Sprint 2.2 (v0.4) — Split/Merge support
+
+This patch updates parser and translator to handle split/merge statements, updates engine to support amplitude splitting and merging, and bumps LuxIL version to 0.4.
