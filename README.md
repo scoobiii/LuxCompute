@@ -16,3 +16,7 @@ Run examples:
 ## Sprint 2.1 (v0.3) — DSL parser & pipeline support
 
 This patch: adds lexer & parser for pipeline DSL, updates translator and engine to support phase_shift and mzi placeholder, and fixes examples.
+
+## Sprint 2.2 (v0.4) — Split/Merge support
+
+This patch updates parser and translator to handle split/merge statements, updates engine to support amplitude splitting and merging, and bumps LuxIL version to 0.4.
