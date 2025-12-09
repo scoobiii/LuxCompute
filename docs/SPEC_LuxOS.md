@@ -1,0 +1,1 @@
+# SPEC: LuxOS — Kernel Fotônico

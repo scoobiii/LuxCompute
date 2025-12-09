@@ -1,0 +1,1 @@
+# SPEC: LuxLang — Linguagem Fotônica

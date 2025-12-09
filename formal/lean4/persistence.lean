@@ -1,0 +1,1 @@
+-- Lean4 formal sketch for Lux Resonator Persistence

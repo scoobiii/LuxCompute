@@ -1,0 +1,1 @@
+emit source:850nm -> mzi:1 | shift phase:+90deg -> detect out:0
