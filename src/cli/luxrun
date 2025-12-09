@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+python3 ../phasor_runtime/interference_engine.py "$1"

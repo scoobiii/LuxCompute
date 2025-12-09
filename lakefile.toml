@@ -1,0 +1,10 @@
+name = "LuxCompute"
+version = "0.1.0"
+defaultTargets = ["luxcompute"]
+
+[[lean_lib]]
+name = "LuxCompute"
+
+[[lean_exe]]
+name = "luxcompute"
+root = "Main"
