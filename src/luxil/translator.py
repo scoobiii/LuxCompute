@@ -1,32 +1,41 @@
-# Minimal LuxLang -> LuxIL translator
-import json, re
+"""translator.py
+Updated translator that consumes AST from parser and emits LuxIL JSON
+"""
+import json
+from src.luxlang import parser as pl
 
-def parse_simple_lux(path: str):
-    comps = []
-    for line in open(path):
-        s = line.strip()
-        if not s or s.startswith('#'): continue
-        if s.upper().startswith('EMIT'):
-            m = re.match(r"EMIT\\s+(\\w+)\\s*\\((.*)\\)", s)
-            if m:
-                name = m.group(1)
-                params = {}
-                for kv in m.group(2).split(','):
-                    if '=' in kv:
-                        k,v = kv.split('=',1)
-                        try: params[k.strip()] = float(v)
-                        except: params[k.strip()] = v
-                comps.append({"type":"emitter","name":name,"params":params})
-        if s.upper().startswith('INTERFERE'):
-            parts = re.split(r"\\s+|,|->", s.replace('INTERFERE','').strip())
-            t = [p for p in parts if p]
-            if len(t)>=3:
-                comps.append({"type":"interfere","a":t[0],"b":t[1],"out":t[2]})
-    return {"meta":{"format":"LuxIL","version":"0.2"},"components":comps}
+
+def translate_line(line: str):
+    ast = pl.parse_emit_statement(line)
+    if not ast or ast.get('emit') is None:
+        return None
+    components = []
+    # emitter
+    em = ast['emit']
+    if em['unit'] == 'nm' or em['unit'] == '':
+        wavelength = em['value']
+    else:
+        wavelength = em['value']
+    components.append({'type':'emitter','name':em['name'],'params':{'lambda':wavelength,'phase':0.0,'amplitude':1.0}})
+    # pipeline devices
+    for dev in ast.get('pipeline', []):
+        if dev['type'].lower().startswith('mzi'):
+            # device id may be '1' or like '1'
+            components.append({'type':'mzi','id':str(dev.get('id'))})
+        elif dev['type']=='phase_shift' or dev.get('type','').lower()=='phase_shift':
+            components.append({'type':'phase_shift','value':dev.get('value')})
+        else:
+            # generic routing
+            components.append({'type':dev.get('type'),'id':dev.get('id')})
+    # detection
+    if ast.get('detect') is not None:
+        components.append({'type':'detect','out': ast.get('detect')})
+    return {'meta':{'format':'LuxIL','version':'0.3'}, 'components':components}
 
 if __name__ == '__main__':
     import sys
-    if len(sys.argv) < 1:
-        print("Usage: translator.py file.lux")
+    if len(sys.argv) < 2:
+        print('Usage: translator.py file.lux')
         sys.exit(1)
-    print(json.dumps(parse_simple_lux(sys.argv[1]), indent=2))
+    line = open(sys.argv[1]).read().strip()
+    print(json.dumps(translate_line(line), indent=2))

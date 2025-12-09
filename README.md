@@ -12,3 +12,7 @@ This sprint adds:
 Run examples:
 ```bash
 ./scripts/run_examples.sh
+
+## Sprint 2.1 (v0.3) — DSL parser & pipeline support
+
+This patch: adds lexer & parser for pipeline DSL, updates translator and engine to support phase_shift and mzi placeholder, and fixes examples.
